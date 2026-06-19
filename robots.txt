@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loyithonsofon.github.io/webhome-hth-com-cn/sitemap.xml
