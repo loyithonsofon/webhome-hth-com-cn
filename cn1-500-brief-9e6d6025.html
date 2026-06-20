@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>站点介绍 · 500彩票网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: #2d3436;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-wrap {
+            max-width: 960px;
+            width: 100%;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 3rem 2.5rem 2.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+            margin-bottom: 2rem;
+            border: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1e2a32;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #2b7a62;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            max-width: 680px;
+            margin: 0 auto;
+            color: #4b5a67;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: #e5f0ec;
+            color: #1d5c4b;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            margin-top: 1.2rem;
+        }
+
+        /* 卡片通用样式 */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 590;
+            color: #1e2a32;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: #d9e0e5;
+            margin-left: 0.8rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 1.5rem;
+            border: 1px solid #e7ebef;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04), 0 3px 6px rgba(0, 0, 0, 0.02);
+            border-color: #d0d7de;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1e2a32;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.96rem;
+            color: #3f4a54;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 0.2rem 0;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: #2b7a62;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .highlight-num {
+            font-weight: 600;
+            color: #1e2a32;
+            background: #f2f6f9;
+            display: inline-block;
+            border-radius: 6px;
+            padding: 0 0.3rem;
+        }
+
+        /* 大段文字卡片 */
+        .text-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e7ebef;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+            margin-bottom: 1.8rem;
+        }
+
+        .text-card p {
+            margin-bottom: 1rem;
+        }
+
+        .text-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .link-mild {
+            color: #1d6b54;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b2ccc4;
+            transition: border-color 0.15s;
+        }
+
+        .link-mild:hover {
+            border-bottom: 1px solid #1d6b54;
+        }
+
+        /* 使用建议小标签 */
+        .usage-tip {
+            background: #f6f9fb;
+            padding: 1.2rem 1.5rem;
+            border-radius: 16px;
+            border-left: 4px solid #2b7a62;
+            margin-top: 0.3rem;
+        }
+
+        .usage-tip p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #e9eef2;
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #1e2a32;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-item p {
+            margin: 0;
+            color: #3f4a54;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0 0.8rem;
+            border-top: 1px solid #dce3e9;
+            margin-top: 2rem;
+            color: #6c7a86;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+            .hero {
+                padding: 2rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .text-card {
+                padding: 1.2rem 1rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="hero">
+            <h1>关于 <span>500彩票网</span></h1>
+            <p>一个提供彩票资讯、数据参考与信息聚合的综合性站点。平台内容覆盖多种彩种玩法、历史开奖走势以及相关行业动态，面向希望理性了解彩票信息的个人用户。</p>
+            <div class="tagline">客观 · 参考 · 资讯</div>
+        </div>
+
+        <!-- 摘要 / 站点定位 -->
+        <div class="text-card">
+            <p><strong>站点介绍</strong><br>
+            <a href="https://cn1-500.com" class="link-mild">500彩票网</a> 以集中展示彩票相关公开信息为主要方向，包括但不限于福彩、体彩各玩法的开奖号码、遗漏统计、图表趋势以及部分辅助参考工具。站内内容均基于官方公开数据整理，不包含任何形式的投注引导或保证性收益承诺。</p>
+            <p>平台定位为“信息参考站”，帮助用户在了解规则与历史分布的基础上，做出个人判断。特别提醒：彩票游戏具有随机性，任何分析仅作为娱乐参考，请保持理性。</p>
+        </div>
+
+        <!-- 特点与亮点 -->
+        <div class="section-title">功能亮点</div>
+        <div class="card-grid">
+            <div class="card">
+                <h3>数据整合</h3>
+                <p>将多彩种历史开奖号码、和值、跨度、奇偶比等要素聚合于同一界面，减少切换成本。数据频率覆盖日、周、月，便于横向对比。</p>
+            </div>
+            <div class="card">
+                <h3>走势辅助</h3>
+                <p>提供折线图、柱状图、冷热分布等可视化图表，可自定义查看区间。辅助用户观察号码出现的频次与间隔，但不对未来结果做预测。</p>
+            </div>
+            <div class="card">
+                <h3>资讯聚合</h3>
+                <p>收录彩票相关规则变更、派奖公告及行业新闻，信息源均标记出处。用户可快速了解政策动态与游戏调整，保持信息同步。</p>
+            </div>
+        </div>
+
+        <!-- 使用建议 + 场景 -->
+        <div class="text-card">
+            <div class="section-title" style="margin-bottom: 0.75rem;">使用建议 · 常见场景</div>
+            <p><span class="highlight-num">1</span> 适合在购买前查阅历史数据，了解号码分布特征，辅助个人选号思路。但请记住：历史数据不能决定未来开奖结果。<br>
+            <span class="highlight-num">2</span> 适合新手通过图表与数据说明快速理解游戏规则、奖级设置以及中奖概率分布。<br>
+            <span class="highlight-num">3</span> 资讯板块适合关注派奖、休市、规则调整等时效性内容，建议搭配官方渠道交叉确认。</p>
+            <div class="usage-tip">
+                <p>💡 理性提醒：彩票是机会游戏，中奖属于小概率事件。请合理规划投入，切勿沉迷。站点提供的信息仅供参考，不构成任何投注建议。</p>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要 / 可信说明 -->
+        <div class="section-title">常见疑问与可信说明</div>
+        <div class="faq-item">
+            <strong>站点数据来源可靠吗？</strong>
+            <p>所有开奖号码及游戏规则均引用自国家福彩中心、体彩中心官方公告。走势图表与分析工具基于官方历史数据二次整理，保留原始出处链接。</p>
+        </div>
+        <div class="faq-item">
+            <strong>是否包含投注功能或返利？</strong>
+            <p>不包含。本平台为纯信息展示与数据参考站点，不提供在线购彩、充值、返佣等任何交易功能。用户如需要购买彩票请前往线下合法实体投注站或官方授权渠道。</p>
+        </div>
+        <div class="faq-item">
+            <strong>为什么需要注册或登录？</strong>
+            <p>部分自定义图表、收藏走势等功能可能需要账号保存个人偏好。站点不收集敏感信息，不强制要求注册，基础数据浏览无需登录。</p>
+        </div>
+        <div class="faq-item">
+            <strong>是否保证分析方法的有效性？</strong>
+            <p>不保证。所有图表、指标、冷热统计均基于数学统计，无法预测具体开奖结果。平台反对“包赢”“必中”等不实宣传，请用户理性甄别。</p>
+        </div>
+
+        <!-- 温和的访问引导（自然融入句子） -->
+        <div class="text-card" style="margin-top: 0.5rem;">
+            <p>如果你希望进一步了解各个玩法的历史数据与走势图表，可以前往 <a href="https://cn1-500.com" class="link-mild">500彩票网</a> 浏览公开内容。页面内所有信息均免费展示，无需付费或下载额外程序。再次建议保持理性娱乐心态，量力而行。</p>
+        </div>
+
+        <footer>
+            <p>本页面为站点介绍说明，不构成任何彩票购买建议。数据仅供参考，请以官方公告为准。<br>请理性购彩，远离沉迷。</p>
+        </footer>
+    </div>
+</body>
+</html>
